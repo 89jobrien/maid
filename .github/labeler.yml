@@ -1,0 +1,16 @@
+rust:
+  - changed-files:
+      - any-glob-to-any-file: ["src/**"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/actions/**"]
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md"]
+deps:
+  - changed-files:
+      - any-glob-to-any-file:
+          ["Cargo.toml", "Cargo.lock", "crates/*/Cargo.toml"]
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ["tests/**", "crates/*/tests/**"]
