@@ -996,7 +996,10 @@ mod tests {
         ]);
         let config = crate::config::test_config_with(categories, destinations);
 
-        let entries = scan(&src, &config).expect("scan");
+        let mut entries = scan(&src, &config).expect("scan");
+        // scan() returns readdir order, which differs by platform; pin the
+        // blocked file last so a completed move precedes the failure.
+        entries.sort_by_key(|e| e.path.ends_with("blocked.txt"));
         let result = organise(&src, &entries, &config);
         assert!(result.is_err(), "the locked move must fail");
 
