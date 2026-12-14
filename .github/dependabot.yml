@@ -1,11 +1,10 @@
 version: 2
-
 updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     # Group patch bumps so routine dependency churn arrives as one PR
     # instead of five, keeping the branch-protection gate meaningful.
     groups:
@@ -15,7 +14,6 @@ updates:
       cargo-minor:
         update-types:
           - minor
-
   - package-ecosystem: github-actions
     directory: /
     schedule:
